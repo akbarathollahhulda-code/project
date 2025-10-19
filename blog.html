@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Akbar Athallah Hulda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* === RESET & FONT === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #0c0c0c;
+      color: #f5f5f5;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* === HEADER === */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+      transition: all 0.4s ease;
+      animation: fadeDown 0.8s ease;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header.scrolled {
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.9);
+    }
+
+    header .logo a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: #f4b400;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: transform 0.3s ease;
+    }
+
+    header .logo a:hover {
+      transform: scale(1.05);
+    }
+
+    header .logo img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      margin-right: 10px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      cursor: pointer;
+    }
+
+    header .logo img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #f4b400;
+      text-shadow: 0 0 8px rgba(244,180,0,0.6);
+    }
+
+
+    /* === HERO BLOG === */
+    .hero {
+      position: relative;
+      height: 90vh;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(40%);
+      transform: scale(1.1);
+      animation: zoomOut 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoomOut {
+      from { transform: scale(1.1); }
+      to { transform: scale(1.05); }
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      max-width: 700px;
+      opacity: 0;
+      transform: translate(-50%, -40%);
+      animation: fadeUp 1.5s ease forwards;
+      animation-delay: 0.3s;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .hero-text h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: #f4b400;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: #ddd;
+      line-height: 1.6;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 0.6s;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-scroll {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 25px;
+      background: #f4b400;
+      color: #000;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+      animation-delay: 1s;
+    }
+
+    .btn-scroll:hover {
+      background: #ffd84d;
+      transform: translateY(-2px);
+    }
+
+    /* === BLOG POSTS === */
+    .blog-posts {
+      padding: 100px 20px 60px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeSection 1.5s ease forwards;
+      animation-delay: 1s;
+    }
+
+    @keyframes fadeSection {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .blog-posts h2 {
+      font-size: 2rem;
+      color: #f4b400;
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .blog-card {
+      background: #1a1a1a;
+      border-radius: 15px;
+      width: 300px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeCard 1.2s ease forwards;
+    }
+
+    .blog-card:nth-child(1) { animation-delay: 0.5s; }
+    .blog-card:nth-child(2) { animation-delay: 0.7s; }
+    .blog-card:nth-child(3) { animation-delay: 0.9s; }
+
+    @keyframes fadeCard {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .blog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .blog-card h3 {
+      color: #f4b400;
+      margin: 15px;
+      font-size: 1.2rem;
+    }
+
+    .blog-card p {
+      color: #ccc;
+      font-size: 0.9rem;
+      padding: 0 15px 10px;
+    }
+
+    .btn-read {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 8px 18px;
+      background: #f4b400;
+      color: #000;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-read:hover {
+      background: #ffd84d;
+      transform: translateY(-2px);
+    }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      background: #111;
+      color: #ccc;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      opacity: 0;
+      animation: fadeFooter 1.5s ease forwards;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes fadeFooter {
+      to { opacity: 1; }
+    }
+
+    /* === POPUP LOGO === */
+    .logo-popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-popup.active {
+      display: flex;
+    }
+
+    .logo-popup img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+      animation: zoomIn 0.4s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    body.blurred header,
+    body.blurred .hero,
+    body.blurred .blog-posts,
+    body.blurred footer {
+      filter: blur(8px);
+      transition: filter 0.4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="mainHeader">
+    <div class="logo">
+      <a href="#" id="logoClick">
+        <img src="img/bare.jpg" alt="Logo B4R3">
+      </a>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html" class="active">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <img src="img/bg5.jpg" alt="Blog Background">
+    <div class="hero-text">
+      <h1>Blog Saya</h1>
+      <p>Berbagi cerita, pengalaman, dan pemikiran seputar kehidupan, kebebasan, kreativitas, dan inspirasi sehari-hari.</p>
+      <a href="#artikel" class="btn-scroll">Lihat Artikel</a>
+    </div>
+  </section>
+
+  <!-- Blog Posts Section -->
+  <section id="artikel" class="blog-posts">
+    <div class="container">
+      <h2>Artikel Terbaru</h2>
+      <div class="grid">
+        <div class="blog-card">
+          <img src="img/blog1.jpg" alt="Blog 1">
+          <h3>Menemukan Kebebasan Dalam Kehidupan</h3>
+          <p>Bagaimana saya belajar melepaskan diri dari tekanan dan menemukan kebebasan sejati dalam hidup sehari-hari.</p>
+          <a href="#" class="btn-read">Baca Selengkapnya</a>
+        </div>
+
+        <div class="blog-card">
+          <img src="img/blog2.jpg" alt="Blog 2">
+          <h3>Kreativitas dan Cara Menemukannya</h3>
+          <p>Tips dan pengalaman saya dalam memunculkan ide kreatif untuk setiap aspek hidup dan pekerjaan.</p>
+          <a href="#" class="btn-read">Baca Selengkapnya</a>
+        </div>
+
+        <div class="blog-card">
+          <img src="img/blog3.jpg" alt="Blog 3">
+          <h3>Menulis Sebagai Bentuk Refleksi</h3>
+          <p>Kenapa menulis bisa menjadi cara terbaik untuk memahami diri sendiri dan dunia di sekitar kita.</p>
+          <a href="#" class="btn-read">Baca Selengkapnya</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Akbar Athallah Hulda. All rights reserved.</p>
+  </footer>
+
+  <!-- Popup Logo -->
+  <div class="logo-popup" id="logoPopup">
+    <img src="img/bare.jpg" alt="Logo B4R3 Besar">
+  </div>
+
+  <script>
+    const logoClick = document.getElementById('logoClick');
+    const logoPopup = document.getElementById('logoPopup');
+    const header = document.getElementById('mainHeader');
+
+    // Popup Logo
+    logoClick.addEventListener('click', (e) => {
+      e.preventDefault();
+      logoPopup.classList.add('active');
+      document.body.classList.add('blurred');
+    });
+
+    logoPopup.addEventListener('click', () => {
+      logoPopup.classList.remove('active');
+      document.body.classList.remove('blurred');
+    });
+
+    // Header Scroll Blur
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    });
+  </script>
+
+</body>
+</html>
